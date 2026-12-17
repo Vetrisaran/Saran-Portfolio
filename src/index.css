@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #060506;
+  --color-obsidian-soft: #100b0d;
+  --color-obsidian-card: #160e12;
+  --color-burgundy: #8b1e3f;
+  --color-burgundy-bright: #b82952;
+  --color-burgundy-deep: #3d0b1a;
+  --color-crimson-glow: #d4476e;
+  --color-ivory: #f6f1ee;
+  --color-ash: #c8bfc2;
+  --color-muted: #92868a;
+}
+
+@layer base {
+  html {
+    background-color: #060506;
+    color: #f6f1ee;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(139, 30, 63, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 88% 72%, rgba(92, 16, 40, 0.16) 0%, transparent 45%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060506;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3d0b1a;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b1e3f;
+  }
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseRing {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes heroRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPortraitIn {
+  from {
+    opacity: 0;
+    transform: scale(1.022);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-enter {
+  animation: heroRiseIn 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-portrait-enter {
+  animation: heroPortraitIn 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-enter {
+  animation: modalFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cinematic-card {
+  background: linear-gradient(155deg, rgba(24, 15, 19, 0.92) 0%, rgba(11, 8, 10, 0.96) 100%);
+  border: 1px solid rgba(139, 30, 63, 0.24);
+  box-shadow:
+    0 20px 50px -24px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  transition:
+    border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinematic-card:hover {
+  border-color: rgba(212, 71, 110, 0.56);
+  transform: translateY(-2px);
+  box-shadow:
+    0 24px 60px -18px rgba(139, 30, 63, 0.32),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.burgundy-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(139, 30, 63, 0.55) 20%,
+    rgba(212, 71, 110, 0.7) 50%,
+    rgba(139, 30, 63, 0.55) 80%,
+    transparent 100%
+  );
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-soft {
+  opacity: 0;
+  transform: translateY(16px) scale(1.012);
+  transition:
+    opacity 860ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-soft.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-divider {
+  opacity: 0;
+  transform: scaleX(0.86);
+  transition:
+    opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 860ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-divider.is-visible {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (max-width: 639px) {
+  .reveal-item {
+    transform: translateY(14px);
+    transition-duration: 540ms;
+  }
+
+  .reveal-soft {
+    transform: translateY(10px);
+    transition-duration: 600ms;
+  }
+
+  .hero-enter {
+    animation-duration: 560ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-portrait-enter,
+  .modal-enter {
+    animation: none;
+  }
+
+  .reveal-item,
+  .reveal-soft,
+  .reveal-divider {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cinematic-card:hover {
+    transform: none;
+  }
+}
