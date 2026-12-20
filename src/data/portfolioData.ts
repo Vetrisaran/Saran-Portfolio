@@ -51,7 +51,13 @@ export interface AchievementItem {
 export const PORTFOLIO_ASSETS = {
   resumePdf: "/assets/Saran_R_Resume.pdf",
   heroVideo: "/assets/hero-right.mp4",
+  heroVideoOptMp4: "/assets/hero-right-opt.mp4",
+  heroVideoOptWebm: "/assets/hero-right-opt.webm",
+  heroPoster: "/assets/hero-poster.webp",
   aboutVideo: "/assets/about-left.mp4",
+  aboutVideoOptMp4: "/assets/about-left-opt.mp4",
+  aboutVideoOptWebm: "/assets/about-left-opt.webm",
+  aboutPoster: "/assets/about-poster.webp",
 } as const;
 
 export const PROFILE = {

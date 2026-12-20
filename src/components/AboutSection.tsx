@@ -53,9 +53,15 @@ export function AboutSection() {
           <div className="relative mx-auto w-full max-w-[575px] overflow-hidden rounded-3xl border border-[#8B1E3F]/35 bg-[#090607] shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)] lg:h-[490px]">
             <div className="aspect-[16/10] w-full lg:aspect-auto lg:h-full">
               <AmbientVideo
-                src={PORTFOLIO_ASSETS.aboutVideo}
+                src={PORTFOLIO_ASSETS.aboutVideoOptMp4}
+                webmSrc={PORTFOLIO_ASSETS.aboutVideoOptWebm}
+                fallbackSrc={PORTFOLIO_ASSETS.aboutVideo}
+                poster={PORTFOLIO_ASSETS.aboutPoster}
+                width={1920}
+                height={1080}
                 ariaLabel="About portrait video of Saran R"
-                preload="metadata"
+                priority="lazy"
+                preload="none"
                 className="object-cover object-left brightness-125"
               />
             </div>

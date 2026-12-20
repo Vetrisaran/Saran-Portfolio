@@ -14,9 +14,15 @@ export function TrainingSection() {
             {/* Ambient video backdrop on the right with clear portrait visibility and burgundy rim light */}
             <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 opacity-90 md:block">
               <AmbientVideo
-                src={PORTFOLIO_ASSETS.heroVideo}
+                src={PORTFOLIO_ASSETS.heroVideoOptMp4}
+                webmSrc={PORTFOLIO_ASSETS.heroVideoOptWebm}
+                fallbackSrc={PORTFOLIO_ASSETS.heroVideo}
+                poster={PORTFOLIO_ASSETS.heroPoster}
+                width={1918}
+                height={1080}
                 ariaLabel="Ambient background video"
-                preload="metadata"
+                priority="lazy"
+                preload="none"
                 className="object-cover object-right brightness-125 contrast-105"
               />
               <div

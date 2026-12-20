@@ -22,6 +22,7 @@
     background-color: #060506;
     color: #f6f1ee;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {

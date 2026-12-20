@@ -58,9 +58,15 @@ export function ContactSection() {
       {/* Subtle ambient left-video backdrop */}
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 opacity-15 lg:block">
         <AmbientVideo
-          src={PORTFOLIO_ASSETS.aboutVideo}
+          src={PORTFOLIO_ASSETS.aboutVideoOptMp4}
+          webmSrc={PORTFOLIO_ASSETS.aboutVideoOptWebm}
+          fallbackSrc={PORTFOLIO_ASSETS.aboutVideo}
+          poster={PORTFOLIO_ASSETS.aboutPoster}
+          width={1920}
+          height={1080}
           ariaLabel="Ambient contact backdrop"
-          preload="metadata"
+          priority="lazy"
+          preload="none"
           className="object-cover object-left blur-[3px]"
         />
         <div

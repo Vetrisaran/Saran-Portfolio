@@ -19,7 +19,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#060506] pt-24 pb-16 lg:pt-20 lg:pb-0"
+      className="relative flex min-h-screen scroll-mt-0 items-center overflow-hidden bg-[#060506] pt-24 pb-16 lg:pt-20 lg:pb-0"
     >
       {/* Desktop full-bleed cinematic right-aligned video stage shortened from top to clear navbar */}
       {isDesktop && (
@@ -29,8 +29,14 @@ export function HeroSection() {
         >
           <div className="absolute inset-y-0 right-0 w-[68%] overflow-hidden">
             <AmbientVideo
-              src={PORTFOLIO_ASSETS.heroVideo}
+              src={PORTFOLIO_ASSETS.heroVideoOptMp4}
+              webmSrc={PORTFOLIO_ASSETS.heroVideoOptWebm}
+              fallbackSrc={PORTFOLIO_ASSETS.heroVideo}
+              poster={PORTFOLIO_ASSETS.heroPoster}
+              width={1918}
+              height={1080}
               ariaLabel="Cinematic portrait of Saran R"
+              priority="high"
               preload="auto"
               className="object-cover object-right brightness-[1.18] contrast-[0.94] saturate-[1.04]"
             />
@@ -92,8 +98,14 @@ export function HeroSection() {
           >
             <div className="relative aspect-video w-full">
               <AmbientVideo
-                src={PORTFOLIO_ASSETS.heroVideo}
+                src={PORTFOLIO_ASSETS.heroVideoOptMp4}
+                webmSrc={PORTFOLIO_ASSETS.heroVideoOptWebm}
+                fallbackSrc={PORTFOLIO_ASSETS.heroVideo}
+                poster={PORTFOLIO_ASSETS.heroPoster}
+                width={1918}
+                height={1080}
                 ariaLabel="Cinematic portrait of Saran R"
+                priority="high"
                 preload="auto"
                 showControls
                 controlsPosition="bottom-left"
